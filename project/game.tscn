@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://ve6rao6nhatl"]
+
+[ext_resource type="Script" uid="uid://ckv3fuaev1y5l" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://d21dl4fpwdmuy" path="res://tetromino.tscn" id="2_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://35ekuf5iiodv" path="res://assets/Tetris_background.png" id="3_hve3p"]
+[ext_resource type="Texture2D" uid="uid://c0nciumjr2bxh" path="res://assets/Blue_block.png" id="3_vef74"]
+[ext_resource type="Texture2D" uid="uid://4ofqs0wpd6gu" path="res://assets/Cyan_block.png" id="4_hve3p"]
+[ext_resource type="Texture2D" uid="uid://wovult4lggcb" path="res://assets/Green_block.png" id="5_mfdv2"]
+[ext_resource type="Texture2D" uid="uid://lpnmci3twdjc" path="res://assets/Orange_block.png" id="6_iotsf"]
+[ext_resource type="Texture2D" uid="uid://ban0vvnr6m0gt" path="res://assets/Purple_block.png" id="7_lc2xo"]
+[ext_resource type="Texture2D" uid="uid://1b0bwyb0kh2s" path="res://assets/Red_block.png" id="8_215e1"]
+[ext_resource type="Texture2D" uid="uid://cwcwnulpvb2y2" path="res://assets/Yellow_block.png" id="9_7sc4i"]
+[ext_resource type="FontFile" uid="uid://dsuhxcqg0altn" path="res://assets/Tetris.ttf" id="11_iotsf"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_80cx4"]
+texture = ExtResource("3_vef74")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e8heu"]
+texture = ExtResource("4_hve3p")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rvswv"]
+texture = ExtResource("5_mfdv2")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_boyg6"]
+texture = ExtResource("6_iotsf")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e36ub"]
+texture = ExtResource("7_lc2xo")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hb5m1"]
+texture = ExtResource("8_215e1")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_x5p1p"]
+texture = ExtResource("9_7sc4i")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_qhcbd"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_80cx4")
+sources/1 = SubResource("TileSetAtlasSource_e8heu")
+sources/2 = SubResource("TileSetAtlasSource_rvswv")
+sources/3 = SubResource("TileSetAtlasSource_boyg6")
+sources/4 = SubResource("TileSetAtlasSource_e36ub")
+sources/5 = SubResource("TileSetAtlasSource_hb5m1")
+sources/6 = SubResource("TileSetAtlasSource_x5p1p")
+
+[node name="Game" type="Node2D" unique_id=1801951765]
+script = ExtResource("1_80nbo")
+tetromino_scene = ExtResource("2_e2o6t")
+metadata/_edit_vertical_guides_ = [-632.0]
+metadata/_edit_horizontal_guides_ = [-4849.0]
+
+[node name="PieceTimer" type="Timer" parent="." unique_id=1093016889]
+wait_time = 0.404
+autostart = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1823592437]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1487752466]
+texture = ExtResource("3_hve3p")
+centered = false
+
+[node name="SpawnPoint" type="Marker2D" parent="Background" unique_id=1089726663]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Background" unique_id=397565204]
+tile_set = SubResource("TileSet_qhcbd")
+
+[node name="Score" type="Label" parent="." unique_id=1970292628]
+offset_left = 552.0
+offset_top = 280.0
+offset_right = 698.0
+offset_bottom = 314.0
+theme_override_fonts/font = ExtResource("11_iotsf")
+theme_override_font_sizes/font_size = 33
+text = "9999999"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Lines" type="Label" parent="." unique_id=2142934609]
+offset_left = 552.0
+offset_top = 354.0
+offset_right = 698.0
+offset_bottom = 388.0
+theme_override_fonts/font = ExtResource("11_iotsf")
+theme_override_font_sizes/font_size = 33
+text = "9999999"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="timeout" from="PieceTimer" to="." method="_on_piece_timer_timeout"]

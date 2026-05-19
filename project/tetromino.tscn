@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d21dl4fpwdmuy"]
+
+[ext_resource type="Script" uid="uid://ckh80a0mq7rho" path="res://tetromino.gd" id="1_ip44q"]
+
+[node name="Tetromino" type="Node2D" unique_id=2098356931]
+script = ExtResource("1_ip44q")
+
+[node name="Sprite2D1" type="Sprite2D" parent="." unique_id=259716359]
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1244956547]
+centered = false
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1943376696]
+centered = false
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=662283527]
+centered = false

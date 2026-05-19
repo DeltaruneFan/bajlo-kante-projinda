@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://fi4daoyayo5o"]
+
+[ext_resource type="Script" uid="uid://caq4l0uo7ij26" path="res://game_over.gd" id="1_yxx3c"]
+[ext_resource type="Texture2D" uid="uid://cpaj6yb4eey6e" path="res://assets/Game_over.png" id="2_yxx3c"]
+[ext_resource type="FontFile" uid="uid://cshcirsjbhl0s" path="res://assets/Figtree-Regular.ttf" id="3_ccer4"]
+
+[node name="Node2D" type="Node2D" unique_id=1865417198]
+script = ExtResource("1_yxx3c")
+
+[node name="GameOver" type="Sprite2D" parent="." unique_id=362971481]
+texture = ExtResource("2_yxx3c")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2073633944]
+
+[node name="Final_score" type="Label" parent="." unique_id=1888286252]
+offset_left = -911.0
+offset_top = -91.0
+offset_right = -272.0
+offset_bottom = 103.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_ccer4")
+theme_override_font_sizes/font_size = 71
+text = "Final score: "
+vertical_alignment = 1
